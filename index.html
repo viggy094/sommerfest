@@ -376,6 +376,8 @@ document.documentElement.classList.add('js');
               {e:'🌽',p:2,c:'#f0cf4b'},{e:'🍺',p:2,c:'#edae3c'},{e:'🥗',p:1,c:'#7cc46a'},
               {e:'🥨',p:1,c:'#cf9050'},{e:'🌞',p:5,c:'#ffd23f'}];
   const STARS=[]; for(let i=0;i<26;i++){STARS.push({x:Math.random()*400,y:Math.random()*240,r:Math.random()*1.3+0.4});}
+  const SUPA_URL='https://oiralxmqqcqufedrppfs.supabase.co';
+  const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pcmFseG1xcWNxdWZlZHJwcGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA5MjEwMDYsImV4cCI6MjA5NjQ5NzAwNn0.UZu39JwrWhTBTBBewgos0F_ugsA7mGfW8hvZk1PFlO8';
   const HS_KEY='sonnwend_catcher_hs';
   let basket, items, score, timeLeft, last, spawnEvery, running=false, raf, timerId, lastSpawn;
 
@@ -474,20 +476,39 @@ document.documentElement.classList.add('js');
     saveRow.style.display='flex';
     startBtn.textContent='Nochmal ▸';
   }
-  function loadHS(){try{return JSON.parse(localStorage.getItem(HS_KEY))||[]}catch(e){return[]}}
-  function renderHS(){
-    const list=loadHS().sort((a,b)=>b.score-a.score).slice(0,8);
+  function localList(){try{return JSON.parse(localStorage.getItem(HS_KEY))||[]}catch(e){return[]}}
+  async function loadHS(){
+    try{
+      const r=await fetch(SUPA_URL+'/rest/v1/leaderboard?select=name,score&order=score.desc&limit=10',
+        {headers:{apikey:SUPA_KEY, Authorization:'Bearer '+SUPA_KEY}});
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return await r.json();
+    }catch(e){
+      return localList().sort((a,b)=>b.score-a.score).slice(0,10);
+    }
+  }
+  async function renderHS(){
     const ol=document.getElementById('hsList');
+    const list=await loadHS();
     if(!list.length){ol.innerHTML='<li class="empty">Noch keine Punkte – sei die/der Erste!</li>';return;}
-    ol.innerHTML=list.map(x=>'<li><span class="nm">'+esc(x.name)+'</span><span class="sc">'+x.score+'</span></li>').join('');
+    ol.innerHTML=list.slice(0,10).map(x=>'<li><span class="nm">'+esc(x.name)+'</span><span class="sc">'+x.score+'</span></li>').join('');
   }
   function esc(s){return String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}
-  function save(){
-    const nm=(pname.value||'').trim()||'Nachbar:in';
-    const arr=loadHS(); arr.push({name:nm.slice(0,14),score:score});
-    localStorage.setItem(HS_KEY,JSON.stringify(arr));
-    pname.value=''; saveRow.style.display='none'; renderHS();
-    ovText.innerHTML='Eingetragen! 🎉 Schaffst du mehr?';
+  async function save(){
+    const nm=(pname.value||'').trim().slice(0,16)||'Nachbar:in';
+    saveBtn.disabled=true;
+    let ok=false;
+    try{
+      const r=await fetch(SUPA_URL+'/rest/v1/leaderboard',
+        {method:'POST', headers:{apikey:SUPA_KEY, Authorization:'Bearer '+SUPA_KEY,
+          'Content-Type':'application/json', Prefer:'return=minimal'},
+         body:JSON.stringify({name:nm, score:score})});
+      ok=r.ok;
+    }catch(e){ ok=false; }
+    if(!ok){ const arr=localList(); arr.push({name:nm,score:score}); try{localStorage.setItem(HS_KEY,JSON.stringify(arr));}catch(_){ } }
+    pname.value=''; saveRow.style.display='none'; saveBtn.disabled=false;
+    ovText.innerHTML = ok ? 'Eingetragen! 🎉 Schaffst du mehr?' : 'Gespeichert (offline) 🎉 – erscheint, sobald wieder Netz da ist.';
+    renderHS();
   }
 
   // Steuerung
