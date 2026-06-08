@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fest zur Sommersonnenwende · Cranachstraße 3-4</title>
+<meta name="description" content="Haus- & Hof-Fest zur Sommersonnenwende – Samstag, 20. Juni ab 16 Uhr im Innenhof der Cranachstraße 3-4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#f6a623; --amber:#ed8a2e; --orange:#e8642f; --coral:#e85d75;
+    --red:#b8350e; --cream:#fff7e9; --peach:#ffe3c2; --sand:#fbd9ad;
+    --ink:#4a3320; --ink-soft:#6b4a2c; --rose:#d98a6a;
+    --card:rgba(255,255,255,.62); --card-brd:rgba(232,138,46,.45);
+    --serif:'Playfair Display',Georgia,serif; --sans:'Nunito','Segoe UI',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans); color:var(--ink); line-height:1.6;
+    background:linear-gradient(180deg,#fff3df 0%,#ffe7c6 26%,#ffd6a6 52%,#ffc99a 70%,#ffb98f 100%);
+    background-attachment:fixed; overflow-x:hidden;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:var(--serif);line-height:1.1;font-weight:800}
+
+  /* ---------- schwebende Funken ---------- */
+  .embers{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .ember{position:absolute;bottom:-12px;width:7px;height:7px;border-radius:50%;
+    background:radial-gradient(circle,#ffd86a,#f6892e);opacity:0;
+    box-shadow:0 0 8px 2px rgba(246,137,46,.7);animation:rise linear infinite}
+  @keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}
+    12%{opacity:.9}88%{opacity:.7}100%{transform:translateY(-105vh) scale(1);opacity:0}}
+
+  /* ---------- Marquee ---------- */
+  .ticker{position:relative;z-index:3;background:linear-gradient(90deg,var(--red),var(--orange));
+    color:#fff7e9;font-weight:800;letter-spacing:.5px;overflow:hidden;white-space:nowrap;
+    box-shadow:0 2px 14px rgba(184,53,14,.35)}
+  .ticker span{display:inline-block;padding:9px 0;animation:slide 26s linear infinite}
+  .ticker b{padding:0 26px;font-weight:700;text-transform:uppercase;font-size:.86rem}
+  @keyframes slide{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+  /* ---------- Hero ---------- */
+  header{position:relative;z-index:1;text-align:center;padding:34px 0 26px;overflow:hidden}
+  .sun{position:relative;width:172px;height:172px;margin:6px auto 18px}
+  .sun .core{position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle at 40% 36%,#fff4c2 0%,#ffd45e 42%,#f79a23 100%);
+    box-shadow:0 0 50px 12px rgba(247,154,35,.55),0 0 120px 30px rgba(232,100,47,.28);
+    animation:breathe 6s ease-in-out infinite}
+  .sun .rays{position:absolute;inset:-46px;border-radius:50%;
+    background:repeating-conic-gradient(from 0deg,rgba(246,166,35,.55) 0deg 6deg,transparent 6deg 21deg);
+    -webkit-mask:radial-gradient(circle,transparent 80px,#000 81px);
+            mask:radial-gradient(circle,transparent 80px,#000 81px);
+    animation:spin 70s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+  .eyebrow{font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--orange);
+    font-size:.82rem;margin-bottom:10px}
+  header h1{font-size:clamp(2.5rem,9vw,4.6rem);color:var(--red);
+    text-shadow:0 2px 0 rgba(255,255,255,.5);font-weight:900}
+  header h1 .sub2{display:block;font-size:.62em;color:var(--orange);font-style:italic;font-weight:600;margin-top:2px}
+  .place{margin-top:14px;font-size:1.12rem;color:var(--ink-soft);font-weight:700}
+  .place b{color:var(--red)}
+
+  /* ---------- Countdown ---------- */
+  .count{display:flex;justify-content:center;gap:10px;margin:24px auto 4px;flex-wrap:wrap}
+  .cbox{background:var(--card);border:2px solid var(--card-brd);border-radius:16px;
+    min-width:82px;padding:12px 6px;backdrop-filter:blur(4px);
+    box-shadow:0 8px 22px rgba(184,53,14,.12)}
+  .cbox .num{font-family:var(--serif);font-size:2.1rem;font-weight:900;color:var(--red);line-height:1}
+  .cbox .lab{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--ink-soft);margin-top:5px;font-weight:700}
+  .count-note{text-align:center;font-size:.95rem;color:var(--ink-soft);margin-top:10px}
+
+  /* ---------- Sektionen ---------- */
+  section{position:relative;z-index:1;padding:30px 0}
+  html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  html.js .reveal.vis{opacity:1;transform:none}
+  .sec-head{text-align:center;margin-bottom:22px}
+  .sec-head h2{font-size:clamp(1.7rem,5.4vw,2.5rem);color:var(--red)}
+  .sec-head p{color:var(--ink-soft);margin-top:6px;font-size:1.02rem}
+  .divider{width:64px;height:4px;border-radius:4px;margin:14px auto 0;
+    background:linear-gradient(90deg,var(--gold),var(--orange))}
+
+  .intro{text-align:center;font-size:1.18rem;color:var(--ink-soft);max-width:640px;margin:0 auto;line-height:1.7}
+  .intro b{color:var(--red)}
+
+  /* Fakten-Karten */
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .fact{background:var(--card);border:2px solid var(--card-brd);border-radius:18px;padding:20px 12px;
+    text-align:center;backdrop-filter:blur(4px);box-shadow:0 8px 22px rgba(184,53,14,.1)}
+  .fact .ic{font-size:2rem}
+  .fact .big{font-family:var(--serif);font-size:1.3rem;font-weight:800;color:var(--red);margin-top:6px}
+  .fact .small{font-size:.92rem;color:var(--ink-soft);margin-top:2px}
+
+  /* Item-Listen */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px}
+  .item{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--card-brd);
+    border-radius:14px;padding:12px 15px;backdrop-filter:blur(3px);transition:transform .2s,box-shadow .2s}
+  .item:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(184,53,14,.14)}
+  .item .e{font-size:1.5rem;flex:0 0 auto}
+  .item .t{font-weight:700;color:var(--ink)}
+  .item .t small{display:block;font-weight:600;color:var(--ink-soft);font-size:.82rem}
+
+  .hint{margin-top:18px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,236,200,.7));
+    border:2px dashed var(--amber);border-radius:16px;padding:16px 18px;color:var(--ink-soft);font-size:1.02rem}
+  .hint b{color:var(--red)}
+
+  .bring{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+  .bring .b{background:var(--card);border:2px solid var(--card-brd);border-radius:40px;padding:11px 20px;
+    font-weight:800;color:var(--red);display:flex;align-items:center;gap:9px}
+  .bring .b .e{font-size:1.3rem}
+
+  /* ---------- Spiel ---------- */
+  .game-card{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,232,198,.6));
+    border:2px solid var(--card-brd);border-radius:22px;padding:18px;backdrop-filter:blur(4px);
+    box-shadow:0 14px 32px rgba(184,53,14,.14);max-width:440px;margin:0 auto}
+  .hud{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--red);
+    font-size:1.05rem;margin-bottom:10px;padding:0 4px}
+  .hud .t{color:var(--ink-soft)}
+  .canvas-shell{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--card-brd)}
+  #game{display:block;width:100%;height:auto;background:linear-gradient(180deg,#ffe9bf,#ffd29a 70%,#f7b06a);touch-action:none}
+  .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:22px;background:rgba(40,18,8,.46);color:#fff7e9;backdrop-filter:blur(2px)}
+  .overlay.hidden{display:none}
+  .overlay h3{font-family:var(--serif);font-size:1.7rem;color:#fff;margin-bottom:6px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .overlay p{font-size:1rem;margin-bottom:14px;max-width:300px}
+  .btn{font-family:var(--sans);font-weight:800;font-size:1.05rem;color:#fff;cursor:pointer;border:none;
+    background:linear-gradient(90deg,var(--orange),var(--red));padding:13px 30px;border-radius:40px;
+    box-shadow:0 8px 18px rgba(184,53,14,.4);transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .scorebig{font-family:var(--serif);font-size:3rem;font-weight:900;color:#ffd45e;margin:2px 0 4px}
+  .namerow{display:flex;gap:8px;margin-bottom:12px}
+  .namerow input{font-family:var(--sans);font-size:1rem;padding:11px 14px;border-radius:12px;border:2px solid var(--gold);
+    width:160px;text-align:center;background:#fff;color:var(--ink);font-weight:700}
+  .ctrl-note{text-align:center;color:var(--ink-soft);font-size:.9rem;margin-top:12px}
+  .hs{max-width:440px;margin:18px auto 0;background:var(--card);border:1.5px solid var(--card-brd);
+    border-radius:16px;padding:14px 18px}
+  .hs h4{font-family:var(--serif);color:var(--red);text-align:center;font-size:1.15rem;margin-bottom:8px}
+  .hs ol{list-style:none;counter-reset:r}
+  .hs li{counter-increment:r;display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px dashed rgba(232,138,46,.3);
+    color:var(--ink);font-weight:700}
+  .hs li:last-child{border-bottom:none}
+  .hs li::before{content:counter(r)".";color:var(--orange);width:26px;flex:0 0 auto}
+  .hs li .nm{flex:1}
+  .hs li .sc{color:var(--red)}
+  .hs .empty{text-align:center;color:var(--ink-soft);font-weight:600;padding:6px}
+
+  /* ---------- Footer ---------- */
+  footer{position:relative;z-index:1;text-align:center;padding:40px 22px 30px;margin-top:14px;
+    background:linear-gradient(180deg,transparent,rgba(184,53,14,.08))}
+  footer .fin{font-size:1.22rem;color:var(--ink-soft);max-width:520px;margin:0 auto 14px;font-weight:600}
+  footer .hosts{font-family:var(--serif);font-size:1.5rem;font-weight:800;color:var(--red)}
+  footer .hosts .lbl{display:block;font-family:var(--sans);font-size:.8rem;letter-spacing:2px;text-transform:uppercase;
+    color:var(--orange);margin-bottom:6px;font-weight:800}
+  footer .bye{margin-top:18px;font-size:1.6rem}
+
+  @media(max-width:560px){
+    .facts{grid-template-columns:1fr}
+    .cbox{min-width:68px;padding:10px 4px}
+    .cbox .num{font-size:1.7rem}
+    .sun{width:140px;height:140px}
+  }
+</style>
+</head>
+<body>
+<div class="embers" id="embers"></div>
+
+<div class="ticker"><span id="tick"></span></div>
+
+<header>
+  <div class="wrap">
+    <div class="sun"><div class="rays"></div><div class="core"></div></div>
+    <div class="eyebrow">Die Hausgemeinschaft Cranachstraße 3-4 lädt ein</div>
+    <h1>Fest zur Sommersonnenwende<span class="sub2">unsere 2. gemeinsame Hof-Feier · 2026</span></h1>
+    <div class="place">Samstag, <b>20. Juni</b> · ab <b>16 Uhr</b> · in unserem <b>Innenhof</b></div>
+
+    <div class="count" id="count">
+      <div class="cbox"><div class="num" id="d">–</div><div class="lab">Tage</div></div>
+      <div class="cbox"><div class="num" id="h">–</div><div class="lab">Stunden</div></div>
+      <div class="cbox"><div class="num" id="m">–</div><div class="lab">Minuten</div></div>
+      <div class="cbox"><div class="num" id="s">–</div><div class="lab">Sekunden</div></div>
+    </div>
+    <div class="count-note" id="cnote">bis wir gemeinsam in die kürzeste Nacht des Jahres feiern 🔥</div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap reveal">
+    <p class="intro">Wir feiern <b>hinein in die (fast 😉) kürzeste Nacht des Jahres</b> – mit Feuer, Grill,
+    guter Musik und allem, was ein warmer Sommerabend im Hof so braucht. Jeder ist herzlich eingeladen,
+    jeder bringt mit, worauf er Lust hat. Wir freuen uns auf euch!</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <div class="facts">
+      <div class="fact"><div class="ic">📅</div><div class="big">Samstag</div><div class="small">20. Juni 2026</div></div>
+      <div class="fact"><div class="ic">🕓</div><div class="big">ab 16 Uhr</div><div class="small">offenes Ende</div></div>
+      <div class="fact"><div class="ic">📍</div><div class="big">Innenhof</div><div class="small">Cranachstraße 3-4</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <h2>Das ist schon da</h2>
+      <p>Darum kümmern wir uns als Gastgeber – ihr müsst es nicht mitbringen.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="grid">
+      <div class="item"><span class="e">🔥</span><span class="t">Feuerschale<small>inkl. Feuerholz</small></span></div>
+      <div class="item"><span class="e">🍖</span><span class="t">Grill</span></div>
+      <div class="item"><span class="e">🍲</span><span class="t">Kochplatte + Topf<small>für heißen Punsch</small></span></div>
+      <div class="item"><span class="e">🧊</span><span class="t">Große Kühlbox<small>elektrisch</small></span></div>
+      <div class="item"><span class="e">💡</span><span class="t">Lichterkette + Lampen</span></div>
+      <div class="item"><span class="e">🔊</span><span class="t">Musikbox</span></div>
+      <div class="item"><span class="e">🔌</span><span class="t">Kabeltrommel</span></div>
+      <div class="item"><span class="e">🥂</span><span class="t">Sarti & Prosecco<small>für Sarti Spritz</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <h2>Was noch super wäre</h2>
+      <p>Wer mag, bringt etwas davon mit – oder ergänzt eigene Ideen.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="grid">
+      <div class="item"><span class="e">🌭</span><span class="t">Würstchen</span></div>
+      <div class="item"><span class="e">🥩</span><span class="t">Fleisch</span></div>
+      <div class="item"><span class="e">🧀</span><span class="t">Vegetarisches<small>z.B. Grillkäse</small></span></div>
+      <div class="item"><span class="e">🌽</span><span class="t">Veganes<small>z.B. Maiskolben</small></span></div>
+      <div class="item"><span class="e">🍷</span><span class="t">Andere alkoholische Getränke</span></div>
+      <div class="item"><span class="e">🧃</span><span class="t">Alkoholfreie Getränke</span></div>
+      <div class="item"><span class="e">🥐</span><span class="t">Brot / Brötchen</span></div>
+      <div class="item"><span class="e">🥗</span><span class="t">Salat</span></div>
+      <div class="item"><span class="e">🥨</span><span class="t">Chips / Flips / Salzstangen</span></div>
+    </div>
+    <div class="hint">📲 Du möchtest etwas mitbringen? Super! Trag dich in unserer <b>WhatsApp-Umfrage</b> ein –
+      oder sag einfach einem von uns kurz Bescheid. So behalten wir den Überblick.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <h2>Bring bitte selbst mit</h2>
+      <p>Damit es für alle gemütlich wird:</p>
+      <div class="divider"></div>
+    </div>
+    <div class="bring">
+      <div class="b"><span class="e">🪑</span> Stuhl</div>
+      <div class="b"><span class="e">🍽️</span> Teller + Besteck</div>
+      <div class="b"><span class="e">🥤</span> Tasse / Glas</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <h2>Grillgut-Catcher</h2>
+      <p>Kleines Warm-up bis zum Fest: Fang das Grillgut, bevor es im Hof landet! 🎮</p>
+      <div class="divider"></div>
+    </div>
+    <div class="game-card">
+      <div class="hud"><div>⭐ Punkte: <span id="gscore">0</span></div><div class="t">⏱ <span id="gtime">45</span>s</div></div>
+      <div class="canvas-shell">
+        <canvas id="game" width="400" height="540"></canvas>
+        <div class="overlay" id="ov">
+          <h3 id="ovTitle">Bereit?</h3>
+          <p id="ovText">Fang Würstchen, Grillkäse, Maiskolben & Sonnen mit dem Korb. Verpasse nichts!</p>
+          <div id="saveRow" style="display:none" class="namerow">
+            <input id="pname" maxlength="14" placeholder="Dein Name">
+            <button class="btn" id="saveBtn" style="padding:11px 18px">Eintragen</button>
+          </div>
+          <button class="btn" id="startBtn">Los geht’s ▸</button>
+        </div>
+      </div>
+      <div class="ctrl-note">Steuerung: <b>Maus / Finger</b> bewegen oder <b>← →</b> Pfeiltasten</div>
+    </div>
+    <div class="hs">
+      <h4>🏆 Top-Nachbarn</h4>
+      <ol id="hsList"><li class="empty">Noch keine Punkte – sei die/der Erste!</li></ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap reveal">
+    <p class="fin">Wir freuen uns auf einen langen, warmen, lustigen Sommerabend mit euch! ✨</p>
+    <div class="hosts"><span class="lbl">Eure Gastgeber</span>Anne · Emil · Lisa · Max · Nadine</div>
+    <div class="bye">💐🥂🍻🥳🌞🔥❤️</div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+/* ---------- Funken ---------- */
+(function(){
+  const box=document.getElementById('embers');
+  for(let i=0;i<18;i++){
+    const e=document.createElement('div');e.className='ember';
+    const x=Math.random()*100, dur=7+Math.random()*9, del=-Math.random()*16, sc=.5+Math.random();
+    e.style.left=x+'%';e.style.animationDuration=dur+'s';e.style.animationDelay=del+'s';
+    e.style.transform='scale('+sc+')';
+    box.appendChild(e);
+  }
+})();
+
+/* ---------- Marquee ---------- */
+(function(){
+  const t='☀ Fest zur Sommersonnenwende ☀ Samstag 20. Juni ☀ ab 16 Uhr ☀ Innenhof Cranachstraße 3-4 ☀ Feuer · Grill · Musik ☀ bring einen Stuhl mit ☀ ';
+  const span=document.getElementById('tick');
+  let s='';for(let i=0;i<8;i++)s+='<b>'+t+'</b>';
+  span.innerHTML=s;
+})();
+
+/* ---------- Countdown ---------- */
+(function(){
+  const target=new Date('2026-06-20T16:00:00').getTime();
+  const D=document.getElementById('d'),H=document.getElementById('h'),
+        M=document.getElementById('m'),S=document.getElementById('s'),
+        note=document.getElementById('cnote');
+  function pad(n){return String(n).padStart(2,'0')}
+  function tick(){
+    const diff=target-Date.now();
+    if(diff<=0){
+      D.textContent='0';H.textContent='00';M.textContent='00';S.textContent='00';
+      note.innerHTML='🔥 Das Fest läuft – kommt in den Hof! 🔥';
+      return;
+    }
+    const d=Math.floor(diff/864e5), h=Math.floor(diff%864e5/36e5),
+          m=Math.floor(diff%36e5/6e4), s=Math.floor(diff%6e4/1e3);
+    D.textContent=d;H.textContent=pad(h);M.textContent=pad(m);S.textContent=pad(s);
+  }
+  tick();setInterval(tick,1000);
+})();
+
+/* ---------- Scroll-Reveal ---------- */
+(function(){
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})
+  },{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+
+/* ---------- Grillgut-Catcher ---------- */
+(function(){
+  const cv=document.getElementById('game'), ctx=cv.getContext('2d');
+  const W=cv.width, H=cv.height;
+  const GOOD=[{e:'🌭',p:2,c:'#eaa64f'},{e:'🥩',p:2,c:'#db5b50'},{e:'🧀',p:2,c:'#f4c64e'},
+              {e:'🌽',p:2,c:'#f0cf4b'},{e:'🍺',p:2,c:'#edae3c'},{e:'🥗',p:1,c:'#7cc46a'},
+              {e:'🥨',p:1,c:'#cf9050'},{e:'🌞',p:5,c:'#ffd23f'}];
+  const STARS=[]; for(let i=0;i<26;i++){STARS.push({x:Math.random()*400,y:Math.random()*240,r:Math.random()*1.3+0.4});}
+  const HS_KEY='sonnwend_catcher_hs';
+  let basket, items, score, timeLeft, last, spawnEvery, running=false, raf, timerId, lastSpawn;
+
+  const ov=document.getElementById('ov'), ovTitle=document.getElementById('ovTitle'),
+        ovText=document.getElementById('ovText'), startBtn=document.getElementById('startBtn'),
+        saveRow=document.getElementById('saveRow'), pname=document.getElementById('pname'),
+        saveBtn=document.getElementById('saveBtn'),
+        scoreEl=document.getElementById('gscore'), timeEl=document.getElementById('gtime');
+
+  function reset(){
+    basket={x:W/2,w:84,y:H-58};
+    items=[]; score=0; timeLeft=45; spawnEvery=820; lastSpawn=0;
+    scoreEl.textContent='0'; timeEl.textContent='45';
+  }
+  function spawn(){
+    const g=GOOD[Math.floor(Math.random()*GOOD.length)];
+    items.push({x:30+Math.random()*(W-60),y:-30,vy:1.7+Math.random()*1.3,e:g.e,p:g.p,c:g.c,r:21});
+  }
+  function draw(){
+    // Daemmerungs-Himmel (dunkel -> warm), damit die Items leuchten
+    const sky=ctx.createLinearGradient(0,0,0,H);
+    sky.addColorStop(0,'#2c1a4d');sky.addColorStop(.42,'#6b2a63');
+    sky.addColorStop(.72,'#c0432f');sky.addColorStop(1,'#f0913e');
+    ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+    // Sterne
+    ctx.fillStyle='rgba(255,250,235,.85)';
+    STARS.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();});
+    // Sonnen-Schein am Horizont
+    const sg=ctx.createRadialGradient(W/2,H-46,4,W/2,H-46,150);
+    sg.addColorStop(0,'rgba(255,222,130,.5)');sg.addColorStop(1,'rgba(255,222,130,0)');
+    ctx.fillStyle=sg;ctx.fillRect(0,H-200,W,200);
+    // Boden
+    ctx.fillStyle='#6f3015';ctx.fillRect(0,H-24,W,24);
+    // Fallende Items als leuchtende Tokens (Kreis + Rand + Glow, Emoji obendrauf)
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    items.forEach(it=>{
+      ctx.save();
+      ctx.shadowColor=it.c;ctx.shadowBlur=18;
+      ctx.beginPath();ctx.arc(it.x,it.y,it.r,0,7);
+      ctx.fillStyle=it.c;ctx.fill();
+      ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.95)';ctx.stroke();
+      ctx.restore();
+      ctx.font='26px serif';ctx.fillText(it.e,it.x,it.y+1);
+    });
+    // Korb
+    drawBasket(basket.x,basket.y);
+  }
+  function drawBasket(cx,cy){
+    const w=basket.w, h=38, top=cy-10;
+    ctx.save();
+    ctx.shadowColor='rgba(0,0,0,.4)';ctx.shadowBlur=10;ctx.shadowOffsetY=3;
+    ctx.beginPath();
+    ctx.moveTo(cx-w/2,top);ctx.lineTo(cx+w/2,top);
+    ctx.lineTo(cx+w/2-12,top+h);ctx.lineTo(cx-w/2+12,top+h);
+    ctx.closePath();
+    ctx.fillStyle='#b06a2e';ctx.fill();
+    ctx.restore();
+    // Korbkante
+    ctx.beginPath();ctx.moveTo(cx-w/2-4,top);ctx.lineTo(cx+w/2+4,top);
+    ctx.lineWidth=8;ctx.strokeStyle='#7a4318';ctx.lineCap='round';ctx.stroke();
+    // Geflecht
+    ctx.strokeStyle='rgba(255,240,220,.5)';ctx.lineWidth=2;
+    for(let i=1;i<6;i++){const x=cx-w/2+i*(w/6);ctx.beginPath();ctx.moveTo(x,top+3);ctx.lineTo(x-(x-cx)*0.18,top+h-3);ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(cx-w/2+8,top+h/2);ctx.lineTo(cx+w/2-8,top+h/2);ctx.stroke();
+  }
+  function step(ts){
+    if(!running)return;
+    if(!last)last=ts; const dt=ts-last; last=ts;
+    lastSpawn+=dt;
+    const ramp=1+(45-timeLeft)*0.03;
+    if(lastSpawn>=spawnEvery){lastSpawn=0; spawn();}
+    for(let i=items.length-1;i>=0;i--){
+      const it=items[i]; it.y+=it.vy*ramp*(dt/16.7);
+      // fangen
+      if(it.y+it.r>=basket.y-6 && it.y<=basket.y+22 && Math.abs(it.x-basket.x)<basket.w/2+it.r){
+        score+=it.p; scoreEl.textContent=score; items.splice(i,1); continue;
+      }
+      if(it.y-it.r>H){items.splice(i,1);}
+    }
+    draw();
+    raf=requestAnimationFrame(step);
+  }
+  function start(){
+    reset(); running=true; ov.classList.add('hidden'); last=0;
+    raf=requestAnimationFrame(step);
+    timerId=setInterval(()=>{
+      timeLeft--; timeEl.textContent=Math.max(0,timeLeft);
+      if(timeLeft<=0) end();
+    },1000);
+  }
+  function end(){
+    running=false; cancelAnimationFrame(raf); clearInterval(timerId);
+    ov.classList.remove('hidden');
+    ovTitle.textContent='Zeit um! 🌅';
+    ovText.innerHTML='Du hast <span style="color:#ffd45e;font-weight:800">'+score+' Punkte</span> gefangen.';
+    saveRow.style.display='flex';
+    startBtn.textContent='Nochmal ▸';
+  }
+  function loadHS(){try{return JSON.parse(localStorage.getItem(HS_KEY))||[]}catch(e){return[]}}
+  function renderHS(){
+    const list=loadHS().sort((a,b)=>b.score-a.score).slice(0,8);
+    const ol=document.getElementById('hsList');
+    if(!list.length){ol.innerHTML='<li class="empty">Noch keine Punkte – sei die/der Erste!</li>';return;}
+    ol.innerHTML=list.map(x=>'<li><span class="nm">'+esc(x.name)+'</span><span class="sc">'+x.score+'</span></li>').join('');
+  }
+  function esc(s){return String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}
+  function save(){
+    const nm=(pname.value||'').trim()||'Nachbar:in';
+    const arr=loadHS(); arr.push({name:nm.slice(0,14),score:score});
+    localStorage.setItem(HS_KEY,JSON.stringify(arr));
+    pname.value=''; saveRow.style.display='none'; renderHS();
+    ovText.innerHTML='Eingetragen! 🎉 Schaffst du mehr?';
+  }
+
+  // Steuerung
+  function moveTo(clientX){
+    const rect=cv.getBoundingClientRect();
+    let x=(clientX-rect.left)*(W/rect.width);
+    basket.x=Math.max(basket.w/2,Math.min(W-basket.w/2,x));
+  }
+  cv.addEventListener('pointermove',e=>{if(running){e.preventDefault();moveTo(e.clientX);}},{passive:false});
+  cv.addEventListener('pointerdown',e=>{if(running){moveTo(e.clientX);}});
+  window.addEventListener('keydown',e=>{
+    if(!running)return;
+    if(e.key==='ArrowLeft'){basket.x=Math.max(basket.w/2,basket.x-26);}
+    if(e.key==='ArrowRight'){basket.x=Math.min(W-basket.w/2,basket.x+26);}
+  });
+  startBtn.addEventListener('click',start);
+  saveBtn.addEventListener('click',save);
+  pname.addEventListener('keydown',e=>{if(e.key==='Enter')save();});
+
+  reset(); draw(); renderHS();
+})();
+</script>
+</body>
+</html>
